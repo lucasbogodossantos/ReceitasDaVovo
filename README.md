@@ -2,7 +2,7 @@
 
 Aplicativo mobile para guardar e organizar receitas de família. Projeto final da disciplina de Desenvolvimento Mobile, Ciência da Computação, URI Erechim.
 
-**Integrantes:** Gabriel David Ribeiro da Silva, Laís Antunes dos Santos e Lucas Bogo dos Santos.
+**Integrantes:** Lais Antunes dos Santos e Lucas Bogo dos Santos.
 
 ## O que o app faz
 

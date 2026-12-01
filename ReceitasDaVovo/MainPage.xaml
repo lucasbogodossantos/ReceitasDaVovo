@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReceitasDaVovo.ViewModels"
+             xmlns:models="clr-namespace:ReceitasDaVovo.Models"
+             x:Class="ReceitasDaVovo.MainPage"
+             x:DataType="vm:ReceitasViewModel"
+             BackgroundColor="{StaticResource Fundo}"
+             Title="">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <RefreshView Grid.Row="0"
+                     IsRefreshing="{Binding Atualizando}"
+                     Command="{Binding CarregarCommand}">
+            <CollectionView ItemsSource="{Binding Receitas}"
+                            SelectionMode="None"
+                            Margin="16,0">
+
+                <CollectionView.Header>
+                    <VerticalStackLayout Spacing="14" Padding="0,4,0,8">
+
+                        <Image Source="livro_aberto.png" HeightRequest="64" HorizontalOptions="Center" />
+
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Receitas da vovó" Style="{StaticResource TituloSerif}" />
+                            <Label Text="— ❦ —" HorizontalTextAlignment="Center"
+                                   TextColor="{StaticResource Primaria}" />
+                            <Label Text="O gostinho de casa, guardado com carinho"
+                                   Style="{StaticResource TextoSuave}"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+
+                        <!-- Busca em tempo real -->
+                        <Border Style="{StaticResource CampoBorda}" StrokeShape="RoundRectangle 22">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <Label Text="🔍" VerticalOptions="Center" />
+                                <Entry Grid.Column="1"
+                                       Placeholder="Buscar uma receita..."
+                                       Text="{Binding TermoBusca}"
+                                       Style="{StaticResource CampoEntry}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Filtros: vêm das categorias cadastradas -->
+                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                            <HorizontalStackLayout Spacing="8"
+                                                   BindableLayout.ItemsSource="{Binding Filtros}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OpcaoCategoria">
+                                        <Button Text="{Binding Texto}"
+                                                Style="{StaticResource Chip}"
+                                                Clicked="OnFiltroClicked">
+                                            <Button.Triggers>
+                                                <DataTrigger TargetType="Button"
+                                                             Binding="{Binding Selecionado}" Value="True">
+                                                    <Setter Property="BackgroundColor" Value="{StaticResource Primaria}" />
+                                                    <Setter Property="TextColor" Value="White" />
+                                                </DataTrigger>
+                                            </Button.Triggers>
+                                        </Button>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
+
+                        <!-- Favoritas -->
+                        <VerticalStackLayout IsVisible="{Binding TemFavoritas}" Spacing="8">
+                            <Label Text="Favoritas" Style="{StaticResource SecaoSerif}" />
+                            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                                <HorizontalStackLayout Spacing="14"
+                                                       BindableLayout.ItemsSource="{Binding Favoritas}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="models:Receita">
+                                            <VerticalStackLayout WidthRequest="92" Spacing="6">
+                                                <VerticalStackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnReceitaTapped"
+                                                                          CommandParameter="{Binding .}" />
+                                                </VerticalStackLayout.GestureRecognizers>
+                                                <Border WidthRequest="84" HeightRequest="84"
+                                                        StrokeShape="RoundRectangle 42"
+                                                        BackgroundColor="{StaticResource Destaque}"
+                                                        Stroke="White" StrokeThickness="3">
+                                                    <Grid>
+                                                        <Label Text="{Binding Icone}" FontSize="30"
+                                                               HorizontalOptions="Center" VerticalOptions="Center"
+                                                               IsVisible="{Binding SemFoto}" />
+                                                        <Image Source="{Binding FotoCaminho}" Aspect="AspectFill"
+                                                               IsVisible="{Binding TemFoto}" />
+                                                    </Grid>
+                                                </Border>
+                                                <Label Text="{Binding Nome}" FontSize="12"
+                                                       HorizontalTextAlignment="Center"
+                                                       TextColor="{StaticResource TextoEscuro}"
+                                                       MaxLines="2" LineBreakMode="TailTruncation" />
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </HorizontalStackLayout>
+                            </ScrollView>
+                        </VerticalStackLayout>
+
+                        <Label Text="📖  Índice de receitas" Style="{StaticResource SecaoSerif}" Margin="0,6,0,0" />
+                    </VerticalStackLayout>
+                </CollectionView.Header>
+
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhuma receita encontrada."
+                           Style="{StaticResource TextoSuave}"
+                           HorizontalOptions="Center" Margin="0,24" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Receita">
+                        <Border Style="{StaticResource Cartao}" Margin="0,5">
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Grid Grid.Column="0" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnReceitaTapped"
+                                                              CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+
+                                    <Border WidthRequest="46" HeightRequest="46"
+                                            StrokeShape="RoundRectangle 23" StrokeThickness="0"
+                                            BackgroundColor="{StaticResource DestaqueSuave}">
+                                        <Grid>
+                                            <Label Text="{Binding Icone}" FontSize="22"
+                                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                                   IsVisible="{Binding SemFoto}" />
+                                            <Image Source="{Binding FotoCaminho}" Aspect="AspectFill"
+                                                   IsVisible="{Binding TemFoto}" />
+                                        </Grid>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding Nome}" FontSize="16" FontAttributes="Bold"
+                                               TextColor="{StaticResource TextoEscuro}" />
+                                        <Label Text="{Binding Resumo}" Style="{StaticResource TextoSuave}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <CheckBox Grid.Column="1"
+                                          Color="{StaticResource Primaria}"
+                                          IsChecked="{Binding Favorita}"
+                                          CheckedChanged="OnFavoritaCheckedChanged" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="1"
+                Text="+  Nova receita"
+                Style="{StaticResource BotaoPrimario}"
+                HorizontalOptions="Center"
+                Padding="32,0"
+                Margin="0,8,0,16"
+                Command="{Binding NovaReceitaCommand}" />
+    </Grid>
+</ContentPage>

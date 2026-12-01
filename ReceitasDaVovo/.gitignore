@@ -1,0 +1,19 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+.idea/
+
+# Pacotes e builds
+packages/
+*.nupkg
+*.apk
+*.aab
+
+# Sistema
+Thumbs.db
+.DS_Store

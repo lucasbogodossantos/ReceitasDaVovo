@@ -1,0 +1,17 @@
+PATCH - Acesso de administrador + painel de visualização das tabelas
+
+Copie cada arquivo para o mesmo caminho do projeto (substituindo) e faça Rebuild.
+
+NOVOS:   Services/ContaAdmin.cs, ViewModels/AdminViewModel.cs, Views/AdminPage.xaml(.cs)
+ALTERADOS: Models/Usuario.cs (coluna EhAdmin), Services/DatabaseService.cs,
+           Services/AuthService.cs, ViewModels/PerfilViewModel.cs, Views/PerfilPage.xaml,
+           AppShell.xaml.cs (rota), MauiProgram.cs (injeção)
+
+CONTA DE ADMINISTRADOR (criada sozinha na primeira abertura, com a senha em hash):
+   E-mail: admin@receitasdavovo.com
+   Senha:  admin123
+Para trocar, edite Services/ContaAdmin.cs ANTES da primeira execução
+(ou desinstale o app para recriar o banco).
+
+COMO USAR: entre com a conta admin > aba Perfil > "Painel do administrador".
+Contas comuns não veem esse botão, e a própria tela barra quem não for admin.

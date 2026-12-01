@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:ReceitasDaVovo"
+       xmlns:views="clr-namespace:ReceitasDaVovo.Views"
+       x:Class="ReceitasDaVovo.AppShell"
+       FlyoutBehavior="Flyout"
+       FlyoutBackgroundColor="{StaticResource Fundo}"
+       Title="Receitas da Vovó"
+       Shell.BackgroundColor="{StaticResource Fundo}"
+       Shell.ForegroundColor="{StaticResource Primaria}"
+       Shell.TitleColor="{StaticResource TextoEscuro}"
+       Shell.NavBarHasShadow="False"
+       Shell.TabBarBackgroundColor="{StaticResource Fundo}"
+       Shell.TabBarForegroundColor="{StaticResource Primaria}"
+       Shell.TabBarUnselectedColor="{StaticResource CorTextoSuave}"
+       Shell.TabBarTitleColor="{StaticResource Primaria}">
+
+    <!-- Cabeçalho do menu lateral, no estilo do app -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20,56,20,20" Spacing="4"
+                             BackgroundColor="{StaticResource DestaqueSuave}">
+            <Image Source="livro_aberto.png" HeightRequest="48" HorizontalOptions="Start" />
+            <Label Text="Receitas da vovó"
+                   FontFamily="{StaticResource FonteSerif}"
+                   FontSize="24" FontAttributes="Bold"
+                   TextColor="{StaticResource TextoEscuro}" />
+            <Label Text="— ❦ —" TextColor="{StaticResource Primaria}" />
+            <Label Text="O gostinho de casa, guardado com carinho"
+                   Style="{StaticResource TextoSuave}" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- Itens do menu (abas) -->
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid ColumnDefinitions="48,*" HeightRequest="52" Padding="12,0">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource DestaqueSuave}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+
+                <Image Source="{Binding FlyoutIcon}"
+                       WidthRequest="22" HeightRequest="22"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Title}"
+                       FontFamily="{StaticResource FonteSerif}"
+                       FontSize="17"
+                       TextColor="{StaticResource TextoEscuro}"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- Itens de ação do menu (ex.: gerenciar categorias) -->
+    <Shell.MenuItemTemplate>
+        <DataTemplate x:DataType="MenuItem">
+            <Grid ColumnDefinitions="48,*" HeightRequest="52" Padding="12,0">
+                <Image Source="{Binding IconImageSource}"
+                       WidthRequest="22" HeightRequest="22"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Text}"
+                       FontFamily="{StaticResource FonteSerif}"
+                       FontSize="17"
+                       TextColor="{StaticResource TextoEscuro}"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
+    <!-- Abas inferiores + cada aba também aparece no menu lateral -->
+    <FlyoutItem Title="Receitas da Vovó" FlyoutDisplayOptions="AsMultipleItems">
+
+        <Tab Title="Receitas" Icon="tab_home.png" FlyoutIcon="menu_home.png">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}"
+                          Route="MainPage" />
+        </Tab>
+
+        <Tab Title="Lista de compras" Icon="tab_cart.png" FlyoutIcon="menu_cart.png">
+            <ShellContent ContentTemplate="{DataTemplate views:ListaComprasPage}"
+                          Route="ListaComprasPage" />
+        </Tab>
+
+        <Tab Title="Favoritas" Icon="tab_heart.png" FlyoutIcon="menu_heart.png">
+            <ShellContent ContentTemplate="{DataTemplate views:FavoritasPage}"
+                          Route="FavoritasPage" />
+        </Tab>
+
+        <Tab Title="Perfil" Icon="tab_user.png" FlyoutIcon="menu_user.png">
+            <ShellContent ContentTemplate="{DataTemplate views:PerfilPage}"
+                          Route="PerfilPage" />
+        </Tab>
+
+    </FlyoutItem>
+
+    <MenuItem Text="Gerenciar categorias"
+              IconImageSource="menu_tag.png"
+              Clicked="OnGerenciarCategoriasClicked" />
+
+</Shell>
